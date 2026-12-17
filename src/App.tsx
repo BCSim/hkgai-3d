@@ -150,220 +150,415 @@ const CARD_WIDTH = 0.56;
 const CARD_HEIGHT = 0.68;
 const CARD_DEPTH = 0.02;
 
-// 從 Google Drive 資料夾「2. 里程碑」讀取的 30 個檔案清單（按時間順序排列）
 const MILESTONE_PRESETS: readonly MilestonePreset[] = [
-  {
-    id: 'm01',
-    dateLabel: '2023 · 10',
-    defaultCaption: 'HKGAI 正式成立',
-    sourceFilename: '202310_HKGAI 正式成立.JPG',
-    theme: 'founding',
+  // {
+  //   id: 'm01',
+  //   dateLabel: '2023 · 10',
+  //   defaultCaption: 'HKGAI 正式成立',
+  //   sourceFilename: '202310_HKGAI 正式成立.JPG',
+  //   theme: 'founding',
+  // },
+  // {
+  //   id: 'm02',
+  //   dateLabel: '2024 · 04',
+  //   defaultCaption: 'InnoEX 香港創科展',
+  //   sourceFilename: '20240413_InnoEX.jpg',
+  //   theme: 'expo',
+  // },
+  // {
+  //   id: 'm03',
+  //   dateLabel: '2024 · 09',
+  //   defaultCaption: '陳國基司長到訪 HKGAI',
+  //   sourceFilename: '20240921_陳國基到訪HKGAI.jpg',
+  //   theme: 'visit',
+  // },
+  // {
+  //   id: 'm04',
+  //   dateLabel: '2024 · 11',
+  //   defaultCaption: '黃仁勳交流時刻',
+  //   sourceFilename: '20241123_黃仁勛.jpg',
+  //   theme: 'visit',
+  // },
+  // {
+  //   id: 'm05',
+  //   dateLabel: '2025 · 02',
+  //   defaultCaption: 'V1 大模型發布會大合照',
+  //   sourceFilename: '20250225_HKGAI V1大模型發布會大合照.jpg',
+  //   theme: 'launch',
+  // },
+  // {
+  //   id: 'm06',
+  //   dateLabel: '2025 · 04',
+  //   defaultCaption: '生成式 AI 技術及應用指引',
+  //   sourceFilename: '20250415_香港生成式人工智能技術及應用指引.png',
+  //   theme: 'policy',
+  // },
+  // {
+  //   id: 'm07',
+  //   dateLabel: '2025 · 05',
+  //   defaultCaption: 'HKGAI L1 一體機登場',
+  //   sourceFilename: '20250521_HKGAI L1 一體機.jpg',
+  //   theme: 'launch',
+  // },
+  // {
+  //   id: 'm08',
+  //   dateLabel: '2025 · 08',
+  //   defaultCaption: '陰和俊部長來訪交流',
+  //   sourceFilename: '20250825_陰和俊來訪.jpeg',
+  //   theme: 'visit',
+  // },
+  // {
+  //   id: 'm09',
+  //   dateLabel: '2025 · 09',
+  //   defaultCaption: '李家超特首體驗 HKGAI',
+  //   sourceFilename: '20250919_李家超用HKGAI.png',
+  //   theme: 'visit',
+  // },
+  // {
+  //   id: 'm10',
+  //   dateLabel: '2025 · 11',
+  //   defaultCaption: '港話通登 App Store 榜首',
+  //   sourceFilename: '20251120_港話通登App Store 首位.png',
+  //   theme: 'award',
+  // },
+  // {
+  //   id: 'm11',
+  //   dateLabel: '2025 · 11',
+  //   defaultCaption: '郭毅可教授獲選外籍院士',
+  //   sourceFilename: '20251122_郭毅可教授獲選中國工程院2025年外籍院士.JPG',
+  //   theme: 'award',
+  // },
+  // {
+  //   id: 'm12',
+  //   dateLabel: '2025 · 11',
+  //   defaultCaption: '選舉心意卡企劃',
+  //   sourceFilename: '20251126_選舉心意卡.png',
+  //   theme: 'community',
+  // },
+  // {
+  //   id: 'm13',
+  //   dateLabel: '2025 · 12',
+  //   defaultCaption: '港話通上線「智方便」',
+  //   sourceFilename: '20251215_港話通上線智方便.png',
+  //   theme: 'product',
+  // },
+  // {
+  //   id: 'm14',
+  //   dateLabel: '2026 · 02',
+  //   defaultCaption: '廣西陳剛書記到訪',
+  //   sourceFilename: '20260225_廣西陳剛到訪HKGAI.png',
+  //   theme: 'visit',
+  // },
+  // {
+  //   id: 'm15',
+  //   dateLabel: '2026 · 03',
+  //   defaultCaption: 'HKGAI 首個春茗',
+  //   sourceFilename: '20260316_HKGAI首個春茗.jpg',
+  //   theme: 'community',
+  // },
+  // {
+  //   id: 'm16',
+  //   dateLabel: '2026 · 04',
+  //   defaultCaption: 'InnoEX 2026 創科展',
+  //   sourceFilename: '20260414 _InnoEX 2026.jpg',
+  //   theme: 'expo',
+  // },
+  // {
+  //   id: 'm17',
+  //   dateLabel: '2026 · 04',
+  //   defaultCaption: '與京東佳寶展開合作',
+  //   sourceFilename: '20260417_與京東佳寶合作.jpg',
+  //   theme: 'partner',
+  // },
+  // {
+  //   id: 'm18',
+  //   dateLabel: '2026 · 04',
+  //   defaultCaption: '與大公文匯簽署戰略協議',
+  //   sourceFilename: '20260429_HKGAI 與香港大公文匯傳媒集團簽署戰略合作協議.jpg',
+  //   theme: 'partner',
+  // },
+  // {
+  //   id: 'm19',
+  //   dateLabel: '2026 · 06',
+  //   defaultCaption: 'HKGAI V3 發布會',
+  //   sourceFilename: '20260603_HKGAI V3發布會.JPG',
+  //   theme: 'launch',
+  // },
+  // {
+  //   id: 'm20',
+  //   dateLabel: '2026 · 06',
+  //   defaultCaption: '全港首個 AI 應用示範社區',
+  //   sourceFilename: '20260609_全港首個 AI 應用示範社區.jpg',
+  //   theme: 'community',
+  // },
+  // {
+  //   id: 'm21',
+  //   dateLabel: '2026 · 06',
+  //   defaultCaption: 'HKMA 全球創新獎銅獎',
+  //   sourceFilename: '20260629_HKMA award.jpg',
+  //   theme: 'award',
+  // },
+  // {
+  //   id: 'm22',
+  //   dateLabel: '2026 · 07',
+  //   defaultCaption: '大模型出海戰略啟動',
+  //   sourceFilename: '20260719_HKGAI啟動HKGAI 大模型出海戰略.jpg',
+  //   theme: 'launch',
+  // },
+  // {
+  //   id: 'm23',
+  //   dateLabel: '2026 · 08',
+  //   defaultCaption: '攜手五豐行亮相美食博覽',
+  //   sourceFilename: '20260813_HKGAI 攜手五豐行亮相第 36 屆美食博覽.JPG',
+  //   theme: 'expo',
+  // },
+  // {
+  //   id: 'm24',
+  //   dateLabel: '2026 · 08',
+  //   defaultCaption: '郭毅可榮獲 e-Zone 大獎',
+  //   sourceFilename: '20260827_郭毅可教授榮獲e-Zone IT傑出人士2026大獎.jpg',
+  //   theme: 'award',
+  // },
+  // {
+  //   id: 'm25',
+  //   dateLabel: '2026 · 09',
+  //   defaultCaption: 'YuE2 音樂生成模型發布',
+  //   sourceFilename: '20260918_YuE launch.png',
+  //   theme: 'product',
+  // },
+  // {
+  //   id: 'm26',
+  //   dateLabel: '2026 · 09',
+  //   defaultCaption: 'YuE2 躋身國際熱榜第三',
+  //   sourceFilename:
+  //     '20260918_HKGAI隆重推出音樂生成模型YuE2，於國際開源AI平台躋身熱門排行榜第三位.png',
+  //   theme: 'award',
+  // },
+  // {
+  //   id: 'm27',
+  //   dateLabel: '2026 · 10',
+  //   defaultCaption: 'Agent Workshop 智能體登場',
+  //   sourceFilename: '20261016_Agent Workshop智能體平台登場.png',
+  //   theme: 'product',
+  // },
+  // {
+  //   id: 'm28',
+  //   dateLabel: '2026 · 11',
+  //   defaultCaption: '金融大模型「軒轅 4.5」發布',
+  //   sourceFilename:
+  //     '20261102_HKGAI聯同度小滿及香港科技大學發布首個自進化金融大模型「軒轅4.5」.png',
+  //   theme: 'launch',
+  // },
+  // {
+  //   id: 'm29',
+  //   dateLabel: '2026 · 11',
+  //   defaultCaption: '大同基金捐贈 180 萬港元',
+  //   sourceFilename: '20261130_創建大同基金捐贈180萬港元予HKGAI .png',
+  //   theme: 'partner',
+  // },
+  // {
+  //   id: 'm30',
+  //   dateLabel: 'HKGAI',
+  //   defaultCaption: '2. 里程碑精選時刻',
+  //   sourceFilename: '圖3.jpg',
+  //   theme: 'community',
+  // },
+    {
+    "id": "m01",
+    "dateLabel": "2023 · 10",
+    "defaultCaption": "HKGAI 正式成立",
+    "sourceFilename": "202310_HKGAI 正式成立.JPG",
+    "theme": "founding"
   },
   {
-    id: 'm02',
-    dateLabel: '2024 · 04',
-    defaultCaption: 'InnoEX 香港創科展',
-    sourceFilename: '20240413_InnoEX.jpg',
-    theme: 'expo',
+    "id": "m02",
+    "dateLabel": "2024 · 09",
+    "defaultCaption": "陳國基到訪HKGAI",
+    "sourceFilename": "20240921_陳國基到訪HKGAI.jpg",
+    "theme": "visit"
   },
   {
-    id: 'm03',
-    dateLabel: '2024 · 09',
-    defaultCaption: '陳國基司長到訪 HKGAI',
-    sourceFilename: '20240921_陳國基到訪HKGAI.jpg',
-    theme: 'visit',
+    "id": "m03",
+    "dateLabel": "2024 · 11",
+    "defaultCaption": "黃仁勳到訪HKGAI",
+    "sourceFilename": "20241123_黃仁勳到訪HKGAI.jpg",
+    "theme": "visit"
   },
   {
-    id: 'm04',
-    dateLabel: '2024 · 11',
-    defaultCaption: '黃仁勳交流時刻',
-    sourceFilename: '20241123_黃仁勛.jpg',
-    theme: 'visit',
+    "id": "m04",
+    "dateLabel": "2025 · 02",
+    "defaultCaption": "HKGAI V1大模型發布會大合照",
+    "sourceFilename": "20250225_HKGAI V1大模型發布會大合照.jpg",
+    "theme": "launch"
   },
   {
-    id: 'm05',
-    dateLabel: '2025 · 02',
-    defaultCaption: 'V1 大模型發布會大合照',
-    sourceFilename: '20250225_HKGAI V1大模型發布會大合照.jpg',
-    theme: 'launch',
+    "id": "m05",
+    "dateLabel": "2025 · 04",
+    "defaultCaption": "香港生成式人工智能技術及應用指引",
+    "sourceFilename": "20250415_香港生成式人工智能技術及應用指引.png",
+    "theme": "policy"
   },
   {
-    id: 'm06',
-    dateLabel: '2025 · 04',
-    defaultCaption: '生成式 AI 技術及應用指引',
-    sourceFilename: '20250415_香港生成式人工智能技術及應用指引.png',
-    theme: 'policy',
+    "id": "m06",
+    "dateLabel": "2025 · 05",
+    "defaultCaption": "HKGAI L1 一體機",
+    "sourceFilename": "20250521_HKGAI L1 一體機.jpg",
+    "theme": "launch"
   },
   {
-    id: 'm07',
-    dateLabel: '2025 · 05',
-    defaultCaption: 'HKGAI L1 一體機登場',
-    sourceFilename: '20250521_HKGAI L1 一體機.jpg',
-    theme: 'launch',
+    "id": "m07",
+    "dateLabel": "2025 · 08",
+    "defaultCaption": "陰和俊來訪",
+    "sourceFilename": "20250825_陰和俊來訪.jpeg",
+    "theme": "visit"
   },
   {
-    id: 'm08',
-    dateLabel: '2025 · 08',
-    defaultCaption: '陰和俊部長來訪交流',
-    sourceFilename: '20250825_陰和俊來訪.jpeg',
-    theme: 'visit',
+    "id": "m08",
+    "dateLabel": "2025 · 09",
+    "defaultCaption": "李家超用HKGAI",
+    "sourceFilename": "20250919_李家超用HKGAI.png",
+    "theme": "visit"
   },
   {
-    id: 'm09',
-    dateLabel: '2025 · 09',
-    defaultCaption: '李家超特首體驗 HKGAI',
-    sourceFilename: '20250919_李家超用HKGAI.png',
-    theme: 'visit',
+    "id": "m09",
+    "dateLabel": "2025 · 11",
+    "defaultCaption": "郭毅可教授獲選中國工程院2025年外籍院士",
+    "sourceFilename": "20251122_郭毅可教授獲選中國工程院2025年外籍院士.JPG",
+    "theme": "award"
   },
   {
-    id: 'm10',
-    dateLabel: '2025 · 11',
-    defaultCaption: '港話通登 App Store 榜首',
-    sourceFilename: '20251120_港話通登App Store 首位.png',
-    theme: 'award',
+    "id": "m10",
+    "dateLabel": "2025 · 12",
+    "defaultCaption": "港話通與富途合作",
+    "sourceFilename": "20251222_港話通與富途合作.jpg",
+    "theme": "partner"
   },
   {
-    id: 'm11',
-    dateLabel: '2025 · 11',
-    defaultCaption: '郭毅可教授獲選外籍院士',
-    sourceFilename: '20251122_郭毅可教授獲選中國工程院2025年外籍院士.JPG',
-    theme: 'award',
+    "id": "m11",
+    "dateLabel": "2026 · 02",
+    "defaultCaption": "廣西陳剛到訪HKGAI",
+    "sourceFilename": "20260225_廣西陳剛到訪HKGAI.png",
+    "theme": "visit"
   },
   {
-    id: 'm12',
-    dateLabel: '2025 · 11',
-    defaultCaption: '選舉心意卡企劃',
-    sourceFilename: '20251126_選舉心意卡.png',
-    theme: 'community',
+    "id": "m12",
+    "dateLabel": "2026 · 03",
+    "defaultCaption": "HKGAI首個春茗",
+    "sourceFilename": "20260316_HKGAI首個春茗.jpg",
+    "theme": "community"
   },
   {
-    id: 'm13',
-    dateLabel: '2025 · 12',
-    defaultCaption: '港話通上線「智方便」',
-    sourceFilename: '20251215_港話通上線智方便.png',
-    theme: 'product',
+    "id": "m13",
+    "dateLabel": "2026 · 04",
+    "defaultCaption": "InnoEX 2026",
+    "sourceFilename": "20260414 _InnoEX 2026.jpg",
+    "theme": "expo"
   },
   {
-    id: 'm14',
-    dateLabel: '2026 · 02',
-    defaultCaption: '廣西陳剛書記到訪',
-    sourceFilename: '20260225_廣西陳剛到訪HKGAI.png',
-    theme: 'visit',
+    "id": "m14",
+    "dateLabel": "2026 · 04",
+    "defaultCaption": "與京東佳寶合作",
+    "sourceFilename": "20260417_與京東佳寶合作.jpg",
+    "theme": "partner"
   },
   {
-    id: 'm15',
-    dateLabel: '2026 · 03',
-    defaultCaption: 'HKGAI 首個春茗',
-    sourceFilename: '20260316_HKGAI首個春茗.jpg',
-    theme: 'community',
+    "id": "m15",
+    "dateLabel": "2026 · 04",
+    "defaultCaption": "HKGAI 與香港大公文匯傳媒集團簽署戰略合作協議",
+    "sourceFilename": "20260429_HKGAI 與香港大公文匯傳媒集團簽署戰略合作協議.jpg",
+    "theme": "partner"
   },
   {
-    id: 'm16',
-    dateLabel: '2026 · 04',
-    defaultCaption: 'InnoEX 2026 創科展',
-    sourceFilename: '20260414 _InnoEX 2026.jpg',
-    theme: 'expo',
+    "id": "m16",
+    "dateLabel": "2026 · 06",
+    "defaultCaption": "HKGAI V3發布會",
+    "sourceFilename": "20260603_HKGAI V3發布會.JPG",
+    "theme": "launch"
   },
   {
-    id: 'm17',
-    dateLabel: '2026 · 04',
-    defaultCaption: '與京東佳寶展開合作',
-    sourceFilename: '20260417_與京東佳寶合作.jpg',
-    theme: 'partner',
+    "id": "m17",
+    "dateLabel": "2026 · 06",
+    "defaultCaption": "全港首個 AI 應用示範社區",
+    "sourceFilename": "20260609_全港首個 AI 應用示範社區.jpg",
+    "theme": "community"
   },
   {
-    id: 'm18',
-    dateLabel: '2026 · 04',
-    defaultCaption: '與大公文匯簽署戰略協議',
-    sourceFilename: '20260429_HKGAI 與香港大公文匯傳媒集團簽署戰略合作協議.jpg',
-    theme: 'partner',
+    "id": "m18",
+    "dateLabel": "2026 · 06",
+    "defaultCaption": "HKMA award",
+    "sourceFilename": "20260629_HKMA award.jpg",
+    "theme": "award"
   },
   {
-    id: 'm19',
-    dateLabel: '2026 · 06',
-    defaultCaption: 'HKGAI V3 發布會',
-    sourceFilename: '20260603_HKGAI V3發布會.JPG',
-    theme: 'launch',
+    "id": "m19",
+    "dateLabel": "2026 · 07",
+    "defaultCaption": "HKGAI啟動HKGAI 大模型出海戰略",
+    "sourceFilename": "20260719_HKGAI啟動HKGAI 大模型出海戰略.jpg",
+    "theme": "launch"
   },
   {
-    id: 'm20',
-    dateLabel: '2026 · 06',
-    defaultCaption: '全港首個 AI 應用示範社區',
-    sourceFilename: '20260609_全港首個 AI 應用示範社區.jpg',
-    theme: 'community',
+    "id": "m20",
+    "dateLabel": "2026 · 07",
+    "defaultCaption": "郭毅可院士出席WAIC上海大會",
+    "sourceFilename": "20260724_郭毅可院士出席WAIC上海大會.jpg",
+    "theme": "expo"
   },
   {
-    id: 'm21',
-    dateLabel: '2026 · 06',
-    defaultCaption: 'HKMA 全球創新獎銅獎',
-    sourceFilename: '20260629_HKMA award.jpg',
-    theme: 'award',
+    "id": "m21",
+    "dateLabel": "2026 · 08",
+    "defaultCaption": "郭毅可教授榮獲e-Zone IT傑出人士2026大獎",
+    "sourceFilename": "20260827_郭毅可教授榮獲e-Zone IT傑出人士2026大獎.jpg",
+    "theme": "award"
   },
   {
-    id: 'm22',
-    dateLabel: '2026 · 07',
-    defaultCaption: '大模型出海戰略啟動',
-    sourceFilename: '20260719_HKGAI啟動HKGAI 大模型出海戰略.jpg',
-    theme: 'launch',
+    "id": "m22",
+    "dateLabel": "2026 · 09",
+    "defaultCaption": "YuE2打入 Hugging Face 全球熱門模型榜前三",
+    "sourceFilename": "20260918_YuE2打入_Hugging_Face_全球熱門模型榜前三.png",
+    "theme": "award"
   },
   {
-    id: 'm23',
-    dateLabel: '2026 · 08',
-    defaultCaption: '攜手五豐行亮相美食博覽',
-    sourceFilename: '20260813_HKGAI 攜手五豐行亮相第 36 屆美食博覽.JPG',
-    theme: 'expo',
+    "id": "m23",
+    "dateLabel": "2026 · 09",
+    "defaultCaption": "郭毅可院士為中國-東盟人工智能學院揭牌",
+    "sourceFilename": "20260922_郭毅可院士為中國-東盟人工智能學院揭牌.jpg",
+    "theme": "expo"
   },
   {
-    id: 'm24',
-    dateLabel: '2026 · 08',
-    defaultCaption: '郭毅可榮獲 e-Zone 大獎',
-    sourceFilename: '20260827_郭毅可教授榮獲e-Zone IT傑出人士2026大獎.jpg',
-    theme: 'award',
+    "id": "m24",
+    "dateLabel": "2026 · 11",
+    "defaultCaption": "HKGAI聯同度小滿及香港科技大學發布首個自進化金融大模型「軒轅4",
+    "sourceFilename": "20261102_HKGAI聯同度小滿及香港科技大學發布首個自進化金融大模型「軒轅4.5」.png",
+    "theme": "partner"
   },
   {
-    id: 'm25',
-    dateLabel: '2026 · 09',
-    defaultCaption: 'YuE2 音樂生成模型發布',
-    sourceFilename: '20260918_YuE launch.png',
-    theme: 'product',
+    "id": "m25",
+    "dateLabel": "2026 · 11",
+    "defaultCaption": "行政長官李家超與郭毅可院士親切交流",
+    "sourceFilename": "20261106_行政長官李家超與郭毅可院士親切交流.jpg",
+    "theme": "visit"
   },
   {
-    id: 'm26',
-    dateLabel: '2026 · 09',
-    defaultCaption: 'YuE2 躋身國際熱榜第三',
-    sourceFilename:
-      '20260918_HKGAI隆重推出音樂生成模型YuE2，於國際開源AI平台躋身熱門排行榜第三位.png',
-    theme: 'award',
+    "id": "m26",
+    "dateLabel": "2026 · 11",
+    "defaultCaption": "郭毅可院士出席香港國際電腦會議",
+    "sourceFilename": "20261110_郭毅可院士出席香港國際電腦會議.jpg",
+    "theme": "expo"
   },
   {
-    id: 'm27',
-    dateLabel: '2026 · 10',
-    defaultCaption: 'Agent Workshop 智能體登場',
-    sourceFilename: '20261016_Agent Workshop智能體平台登場.png',
-    theme: 'product',
+    "id": "m27",
+    "dateLabel": "2026 · 11",
+    "defaultCaption": "郭毅可院士出席世界頂尖大學校長論壇",
+    "sourceFilename": "20261115_郭毅可院士出席世界頂尖大學校長論壇.png",
+    "theme": "expo"
   },
   {
-    id: 'm28',
-    dateLabel: '2026 · 11',
-    defaultCaption: '金融大模型「軒轅 4.5」發布',
-    sourceFilename:
-      '20261102_HKGAI聯同度小滿及香港科技大學發布首個自進化金融大模型「軒轅4.5」.png',
-    theme: 'launch',
-  },
-  {
-    id: 'm29',
-    dateLabel: '2026 · 11',
-    defaultCaption: '大同基金捐贈 180 萬港元',
-    sourceFilename: '20261130_創建大同基金捐贈180萬港元予HKGAI .png',
-    theme: 'partner',
-  },
-  {
-    id: 'm30',
-    dateLabel: 'HKGAI',
-    defaultCaption: '2. 里程碑精選時刻',
-    sourceFilename: '圖3.jpg',
-    theme: 'community',
-  },
+    "id": "m28",
+    "dateLabel": "2026 · 11",
+    "defaultCaption": "瞧這一大家子",
+    "sourceFilename": "20261120_瞧這一大家子.jpg",
+    "theme": "founding"
+  }
 ];
 
 // ============================================================================
@@ -1070,10 +1265,6 @@ async function clearPolaroidsStorage(): Promise<void> {
     // 忽略
   }
 }
-
-// ============================================================================
-// 圖片壓縮 & Google Drive API v3 同步輔助工具
-// ============================================================================
 
 function compressBlobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -2160,6 +2351,23 @@ const ChristmasTreeCanvas: React.FC<ChristmasTreeCanvasProps> = ({
           const token = ++card.loadToken;
           const targetCard = card;
 
+          // const img = new Image();
+          // img.onload = () => {
+          //   if (targetCard.loadToken !== token) return;
+          //   renderPolaroidFrontCanvas(targetCard.canvas, img, item.caption, item.dateLabel);
+          //   targetCard.texture.needsUpdate = true;
+          // };
+          // img.onerror = () => {
+          //   if (targetCard.loadToken !== token) return;
+          //   renderPolaroidFrontCanvas(targetCard.canvas, null, item.caption, item.dateLabel);
+          //   targetCard.texture.needsUpdate = true;
+          // };
+          // img.src = item.imageDataUrl;
+
+
+          const presetIdx = MILESTONE_PRESETS.findIndex((p) => p.id === item.id);
+          const fallbackOrder = presetIdx >= 0 ? presetIdx + 1 : idx + 1;
+
           const img = new Image();
           img.onload = () => {
             if (targetCard.loadToken !== token) return;
@@ -2168,8 +2376,20 @@ const ChristmasTreeCanvas: React.FC<ChristmasTreeCanvasProps> = ({
           };
           img.onerror = () => {
             if (targetCard.loadToken !== token) return;
-            renderPolaroidFrontCanvas(targetCard.canvas, null, item.caption, item.dateLabel);
-            targetCard.texture.needsUpdate = true;
+            const artworkUrl = createMilestoneArtworkDataUrl(
+              fallbackOrder,
+              item.dateLabel,
+              item.caption,
+              item.theme,
+              fallbackOrder
+            );
+            const artworkImg = new Image();
+            artworkImg.onload = () => {
+              if (targetCard.loadToken !== token) return;
+              renderPolaroidFrontCanvas(targetCard.canvas, artworkImg, item.caption, item.dateLabel);
+              targetCard.texture.needsUpdate = true;
+            };
+            artworkImg.src = artworkUrl;
           };
           img.src = item.imageDataUrl;
         }
@@ -3748,8 +3968,9 @@ export default function App() {
           </div>
         </header>
 
-        {/* 右上角狀態面板 */}
-        <section className="pointer-events-none absolute right-6 top-6 z-10 hidden min-w-[176px] flex-col gap-1.5 rounded-xl border border-[#d4af37]/30 bg-[#04140e]/68 px-3.5 py-2.5 text-[11px] tracking-wide text-[#e8dbc0] backdrop-blur-md sm:flex sm:right-8 sm:top-7">
+        {/* 右下角狀態面板 */}
+        {/* <section className="pointer-events-none absolute right-6 top-6 z-10 hidden min-w-[176px] flex-col gap-1.5 rounded-xl border border-[#d4af37]/30 bg-[#04140e]/68 px-3.5 py-2.5 text-[11px] tracking-wide text-[#e8dbc0] backdrop-blur-md sm:flex sm:right-8 sm:top-7"> */}
+        <section className="pointer-events-none absolute right-6 bottom-6 z-10 hidden min-w-[176px] flex-col gap-1.5 rounded-xl border border-[#d4af37]/30 bg-[#04140e]/68 px-3.5 py-2.5 text-[11px] tracking-wide text-[#e8dbc0] backdrop-blur-md sm:flex sm:right-8 sm:bottom-7">
           <div className="flex items-center justify-between gap-4">
             <span className="text-[#afa386]">狀態</span>
             <span className="font-medium text-[#f5df9c]">
@@ -3796,6 +4017,15 @@ export default function App() {
             </div>
           )}
         </section>
+
+        {/* 右上角 Logo */}
+        <div className="pointer-events-none absolute right-6 top-6 z-10 flex items-center gap-2 rounded-xl border border-[#d4af37]/30 bg-[#04140e]/68 px-3.5 py-2 backdrop-blur-md sm:right-8 sm:top-7">
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt="HKGAI Logo"
+            className="h-7 w-auto object-contain sm:h-8"
+          />
+        </div>
 
         {/* 聚焦照片快速瀏覽與收回提示 */}
         {focusedIndex >= 0 && (
@@ -3850,7 +4080,7 @@ export default function App() {
             {showPolaroids ? '隱藏照片' : '顯示照片'}
           </button>
 
-          <button
+          {/* <button
             type="button"
             onClick={() => {
               setEditorNotice(null);
@@ -3859,7 +4089,7 @@ export default function App() {
             className="rounded-full px-3.5 py-2 text-[11px] font-medium tracking-wider text-[#f4e4bd] transition hover:bg-[#d4af37]/18 sm:px-4 sm:text-xs"
           >
             編輯照片
-          </button>
+          </button> */}
 
           <span className="hidden h-4 w-px bg-[#d4af37]/25 sm:inline-block" />
 
