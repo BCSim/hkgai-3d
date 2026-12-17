@@ -913,7 +913,7 @@ function createMilestoneArtworkDataUrl(
 //   }));
 // }
 function buildDefaultPolaroids(): PolaroidItem[] {
-  return MILESTONE_PRESETS.map((preset, idx) => ({
+  return MILESTONE_PRESETS.map((preset) => ({
     id: preset.id,
     dateLabel: preset.dateLabel,
     caption: preset.defaultCaption,
